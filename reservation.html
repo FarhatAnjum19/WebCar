@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px 0;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #e84545, #903749);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: #a0a0a0;
+        }
+        
+        .nav-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+        
+        .nav-logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-logo img:hover {
+            transform: scale(1.1);
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #e84545;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section h2::before {
+            content: '';
+            width: 4px;
+            height: 35px;
+            background: linear-gradient(90deg, #e84545, #903749);
+            border-radius: 2px;
+        }
+        
+        .car-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .car-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .car-card:hover {
+            transform: translateY(-5px);
+            border-color: #e84545;
+            box-shadow: 0 10px 30px rgba(232, 69, 69, 0.2);
+        }
+        
+        .car-card.selected {
+            border-color: #e84545;
+            background: rgba(232, 69, 69, 0.1);
+        }
+        
+        .car-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .car-card .specs {
+            font-size: 14px;
+            color: #a0a0a0;
+            line-height: 1.8;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #d0d0d0;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #e84545;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(232, 69, 69, 0.2);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #666;
+        }
+        
+        .form-group select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #e84545, #903749);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(232, 69, 69, 0.4);
+        }
+        
+        .logout-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-left: 20px;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(232, 69, 69, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla Reservation</title>
+    <link rel="shortcut icon" href="logotesla.png" type="image/x-icon">
+</head>
+<body>
+    <div class="nav-logo">
+        <img src="logotesla.png" alt="Tesla Logo" onclick="window.location.href='index.html'">
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Tesla Reservation Center</h1>
+            <p>Select your dream car and book an appointment</p>
+            <a href="index.html" class="logout-btn">← Back to Home</a>
+        </div>
+        
+        <div class="section">
+            <h2>Select Your Tesla</h2>
+            <div class="car-grid">
+                <div class="car-card" onclick="selectCar(this, 'Model 3')">
+                    <h3>Model 3</h3>
+                    <div class="specs">
+                        <p>0-60 mph: 6.1s</p>
+                        <p>Top Speed: 125 mph</p>
+                        <p>Range: 346 mi</p>
+                        <p>Price: ₹70 Lakh</p>
+                    </div>
+                </div>
+                
+                <div class="car-card" onclick="selectCar(this, 'Model S')">
+                    <h3>Model S</h3>
+                    <div class="specs">
+                        <p>0-60 mph: 1.9s</p>
+                        <p>Top Speed: 200 mph</p>
+                        <p>Range: 396 mi</p>
+                        <p>Price: ₹1.50 Cr</p>
+                    </div>
+                </div>
+                
+                <div class="car-card" onclick="selectCar(this, 'Model X')">
+                    <h3>Model X</h3>
+                    <div class="specs">
+                        <p>0-60 mph: 4.4s</p>
+                        <p>Top Speed: 149 mph</p>
+                        <p>Range: 335 mi</p>
+                        <p>Price: ₹1.75 Cr</p>
+                    </div>
+                </div>
+                
+                <div class="car-card" onclick="selectCar(this, 'Model Y')">
+                    <h3>Model Y</h3>
+                    <div class="specs">
+                        <p>0-60 mph: 4.8s</p>
+                        <p>Top Speed: 135 mph</p>
+                        <p>Range: 330 mi</p>
+                        <p>Price: ₹75 Lakh</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Book Your Appointment</h2>
+            <form id="appointmentForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferredDate">Preferred Date</label>
+                        <input type="date" id="preferredDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferredTime">Preferred Time</label>
+                        <select id="preferredTime" required>
+                            <option value="">Select time slot</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Preferred Location</label>
+                        <select id="location" required>
+                            <option value="">Select location</option>
+                            <option value="mumbai">Mumbai Showroom</option>
+                            <option value="delhi">Delhi Showroom</option>
+                            <option value="bangalore">Bangalore Showroom</option>
+                            <option value="chennai">Chennai Showroom</option>
+                            <option value="hyderabad">Hyderabad Showroom</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="selectedCar">Selected Tesla Model</label>
+                    <input type="text" id="selectedCar" placeholder="Select a Tesla model above" readonly required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Additional Notes (Optional)</label>
+                    <textarea id="message" rows="4" placeholder="Any specific requirements or questions..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Confirm Reservation</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        let selectedCarModel = '';
+        
+        function selectCar(element, carModel) {
+            // Remove selected class from all cards
+            document.querySelectorAll('.car-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked card
+            element.classList.add('selected');
+            
+            // Update selected car input
+            selectedCarModel = carModel;
+            document.getElementById('selectedCar').value = carModel;
+        }
+        
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!selectedCarModel) {
+                alert('Please select a Tesla model first');
+                return;
+            }
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('preferredDate').value;
+            const time = document.getElementById('preferredTime').value;
+            const location = document.getElementById('location').value;
+            
+            alert(`Reservation Confirmed!\n\nName: ${fullName}\nEmail: ${email}\nPhone: ${phone}\nCar: ${selectedCarModel}\nDate: ${date}\nTime: ${time}\nLocation: ${location}\n\nOur team will contact you shortly to confirm your appointment.`);
+            
+            // Reset form
+            this.reset();
+            document.querySelectorAll('.car-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            selectedCarModel = '';
+        });
+        
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('preferredDate').setAttribute('min', today);
+    </script>
+</body>
+</html>

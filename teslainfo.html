@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .header .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .header .logo:hover {
+            transform: scale(1.1);
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #e84545, #903749);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            color: #a0a0a0;
+        }
+        
+        .model-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .model-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .model-section h2 {
+            font-size: 36px;
+            font-weight: 600;
+            color: #e84545;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .model-section h2::before {
+            content: '';
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(90deg, #e84545, #903749);
+            border-radius: 2px;
+        }
+        
+        .model-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #d0d0d0;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .spec-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+        
+        .spec-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .spec-item h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #e84545;
+            margin-bottom: 5px;
+        }
+        
+        .spec-item p {
+            font-size: 14px;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 15px 40px;
+            background: linear-gradient(90deg, #e84545, #903749);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(232, 69, 69, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .model-section {
+                padding: 25px;
+            }
+            
+            .model-section h2 {
+                font-size: 28px;
+            }
+            
+            .specs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More information about Tesla models</title>
+    <link rel="shortcut icon" href="logotesla.png" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="logotesla.png" class="logo" onclick="window.location.href='index.html'" alt="Tesla Logo">
+            <h1>Tesla Vehicle Lineup</h1>
+            <p>Explore the complete range of Tesla electric vehicles</p>
+        </div>
+        
+        <div class="model-section">
+            <h2>Tesla Model 3</h2>
+            <p>
+                The Tesla Model 3 is a battery electric mid-size sedan with a fastback body style built by Tesla,
+                Inc., first introduced in 2017. It is marketed as being more affordable to more people than previous
+                models made by Tesla. The Model 3 was the world's top selling plug-in electric car for three years, 
+                from 2018 to 2020, before being knocked from the top spot by the Tesla Model Y, a crossover 
+                SUV based on the Model 3 chassis. In June 2021, the Model 3 became the first electric car to
+                pass global sales of 1 million.
+            </p>
+            <p>
+                In November 2021, new features were added such as a power-operated trunk, heated steering wheel,
+                new center console similar to the Model Y's with two wireless phone chargers, chrome trim replaced 
+                with matte black trim, USB-C ports, and a heat pump. An upgraded Model 3 with revamped interior 
+                and exterior styling was introduced in late 2023 for countries supplied by Tesla's Shanghai, 
+                China factory, and then in North America and other countries supplied by the Fremont, California
+                factory in early 2024.
+            </p>
+            <p>
+                Tesla starting price starts from Ex Showroom Price in ₹70.00 Lakh Expected, Tesla model 3 gives 
+                346 KMFC Mileage, it has an Automatic Transmission, it has 5 Seater Seating Capacity, it gives a 
+                Battery Type Lithium Ion, Battery Capacity 50.0 KWh. The safety of car done by following crash 
+                testing in 2019, the Model 3 performed very well, receiving five stars in every category from the 
+                National Highway Traffic Safety Administration and a 94% Euro NCAP score in active safety.
+            </p>
+            <div class="specs">
+                <div class="spec-item">
+                    <h3>₹70 Lakh</h3>
+                    <p>Starting Price</p>
+                </div>
+                <div class="spec-item">
+                    <h3>346 km</h3>
+                    <p>Range</p>
+                </div>
+                <div class="spec-item">
+                    <h3>6.1s</h3>
+                    <p>0-60 mph</p>
+                </div>
+                <div class="spec-item">
+                    <h3>5 Seats</h3>
+                    <p>Capacity</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="model-section">
+            <h2>Tesla Model S</h2>
+            <p>
+                The Tesla Model S is a luxury battery electric sedan manufactured by Tesla, Inc. since 2012. 
+                Known for its high performance and long-range capabilities, the Model S has set benchmarks for electric
+                vehicles with its sleek fastback design and cutting-edge technology. Over the years, it has undergone 
+                several updates, including significant improvements in battery technology, software enhancements, and 
+                interior refinements, maintaining its position as one of the most desirable electric sedans on the market.
+            </p>
+            <p>
+                In 2021, Tesla introduced the refreshed Model S, featuring a redesigned interior with a yoke-style 
+                steering wheel, a new infotainment system, and an updated exterior design. The Plaid variant, launched
+                alongside the refresh, became one of the fastest production cars ever, boasting a 0-100 km/h acceleration
+                time of under 2 seconds. The Model S also received advanced features such as improved thermal management,
+                a new heat pump system, and expanded Autopilot capabilities.
+            </p>
+            <p>
+                The Tesla Model S has a starting price of around ₹1.50 Crore (expected, ex-showroom) and offers a range 
+                of up to 652 km (WLTP) on a single charge. It features an automatic transmission, a seating capacity of 
+                five, and a powerful lithium-ion battery pack with capacities up to 100 kWh. Safety has been a key focus, 
+                with the Model S receiving five-star ratings from NHTSA and Euro NCAP. Its combination of luxury, 
+                technology, and performance makes it a top choice for premium electric sedan buyers.
+            </p>
+            <div class="specs">
+                <div class="spec-item">
+                    <h3>₹1.50 Cr</h3>
+                    <p>Starting Price</p>
+                </div>
+                <div class="spec-item">
+                    <h3>652 km</h3>
+                    <p>Range</p>
+                </div>
+                <div class="spec-item">
+                    <h3>1.9s</h3>
+                    <p>0-60 mph (Plaid)</p>
+                </div>
+                <div class="spec-item">
+                    <h3>5 Seats</h3>
+                    <p>Capacity</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="model-section">
+            <h2>Tesla Model X</h2>
+            <p>
+                The Tesla Model X is a premium all-electric SUV that first debuted in 2015, bringing a blend of 
+                performance, spaciousness, and advanced technology. It is best known for its distinctive Falcon Wing 
+                rear doors, which offer convenient access to the second and third-row seats. Designed for both luxury 
+                and practicality, the Model X features an aerodynamic body, a panoramic windshield, and industry-leading 
+                safety technologies.
+            </p>
+            <p>
+                In 2021, Tesla updated the Model X with a refreshed interior similar to the Model S, including a new 
+                steering yoke, an improved infotainment system, and a more refined cabin design. The Plaid version was 
+                introduced as the fastest SUV on the market, capable of achieving 0-100 km/h in just 2.6 seconds. 
+                The Model X also gained additional range improvements, enhanced suspension, and improved driver assistance
+                features through Tesla's Autopilot and Full Self-Driving capabilities.
+            </p>
+            <p>
+                The Tesla Model X is priced at approximately ₹1.75 Crore (expected, ex-showroom) and offers an estimated 
+                driving range of up to 560 km (WLTP). It has an automatic transmission, a lithium-ion battery with a 
+                capacity of up to 100 kWh, and a seating capacity of up to seven passengers. Safety ratings for the 
+                Model X have been outstanding, with five-star crash test results from NHTSA. With its combination of 
+                space, performance, and technology, the Model X remains a top-tier electric SUV.
+            </p>
+            <div class="specs">
+                <div class="spec-item">
+                    <h3>₹1.75 Cr</h3>
+                    <p>Starting Price</p>
+                </div>
+                <div class="spec-item">
+                    <h3>560 km</h3>
+                    <p>Range</p>
+                </div>
+                <div class="spec-item">
+                    <h3>2.6s</h3>
+                    <p>0-100 km/h (Plaid)</p>
+                </div>
+                <div class="spec-item">
+                    <h3>7 Seats</h3>
+                    <p>Capacity</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="model-section">
+            <h2>Tesla Model Y</h2>
+            <p>
+                The Tesla Model Y is a compact all-electric crossover SUV introduced in 2020. Based on the same platform 
+                as the Model 3, the Model Y provides a balance of affordability, range, and practicality, making it one of 
+                the best-selling electric vehicles globally. It features a sleek fastback design, a minimalist interior 
+                with a large touchscreen, and ample cargo space, making it suitable for both city driving and long road 
+                trips.
+            </p>
+            <p>
+                Over the years, Tesla has continued to enhance the Model Y with new features such as improved interior 
+                materials, expanded Autopilot functionalities, and additional software updates. In late 2023, Tesla 
+                introduced an upgraded Model Y with refinements to both exterior styling and cabin comfort, aligning 
+                with improvements seen in other Tesla models. The Model Y also benefits from Tesla's latest heat pump 
+                system, improving efficiency in colder climates.
+            </p>
+            <p>
+                The Model Y has a starting price of around ₹75.00 Lakh (expected, ex-showroom) and offers an estimated 
+                range of up to 533 km (WLTP). It has an automatic transmission, a lithium-ion battery with a capacity of 
+                up to 75 kWh, and a five-seater configuration with an optional seven-seat layout. Safety remains a strong 
+                point, with five-star crash test ratings from NHTSA and high scores in Euro NCAP testing. With its 
+                versatility, performance, and affordability, the Model Y continues to dominate the EV market.
+            </p>
+            <div class="specs">
+                <div class="spec-item">
+                    <h3>₹75 Lakh</h3>
+                    <p>Starting Price</p>
+                </div>
+                <div class="spec-item">
+                    <h3>533 km</h3>
+                    <p>Range</p>
+                </div>
+                <div class="spec-item">
+                    <h3>4.8s</h3>
+                    <p>0-60 mph</p>
+                </div>
+                <div class="spec-item">
+                    <h3>5 Seats</h3>
+                    <p>Capacity</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="index.html" class="back-btn">← Back to Main Page</a>
+        </div>
+    </div>
+</body>
+</html>
